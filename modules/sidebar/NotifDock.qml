@@ -98,7 +98,12 @@ Item {
                     asynchronous: true
                     source: Paths.absolutePath(Config.paths.noNotifsPic)
                     fillMode: Image.PreserveAspectFit
-                    sourceSize.width: clipRect.width * 0.8 * ((QsWindow.window as QsWindow)?.devicePixelRatio ?? 1)
+                    // sourceSize is a texture resolution (physical px), while the item must stay inside the pane
+                    sourceSize.width: Math.round(clipRect.width * 0.8 * ((QsWindow.window as QsWindow)?.devicePixelRatio ?? 1))
+
+                    Layout.alignment: Qt.AlignHCenter
+                    Layout.preferredWidth: Math.min(implicitWidth, clipRect.width * 0.8)
+                    Layout.preferredHeight: implicitWidth > 0 ? Layout.preferredWidth * implicitHeight / implicitWidth : 0
 
                     layer.enabled: true
                     layer.effect: Colouriser {
