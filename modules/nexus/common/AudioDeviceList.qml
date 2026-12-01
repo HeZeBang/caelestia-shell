@@ -5,6 +5,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Services.Pipewire
 import Caelestia.Config
+import Caelestia.I18n
 import qs.components
 import qs.services
 import qs.modules.nexus.common
@@ -64,7 +65,7 @@ ItemList {
                     anchors.centerIn: parent
                     text: root.iconName
                     color: device.active ? Colours.palette.m3onPrimary : Colours.palette.m3onSecondaryContainer
-                    font: Tokens.font.icon.medium
+                    fontStyle: Tokens.font.icon.medium
                     fill: device.active ? 1 : 0
 
                     Behavior on fill {
@@ -75,7 +76,7 @@ ItemList {
 
             StyledText {
                 Layout.fillWidth: true
-                text: device.modelData?.description || device.modelData?.name || qsTr("Unknown")
+                text: device.modelData?.description || device.modelData?.name || Tr.trCtx("Unknown", "unknown audio device")
                 font: Tokens.font.body.small
                 elide: Text.ElideRight
             }
@@ -83,7 +84,7 @@ ItemList {
             MaterialIcon {
                 text: "check"
                 color: Colours.palette.m3primary
-                font: Tokens.font.icon.medium
+                fontStyle: Tokens.font.icon.medium
                 opacity: device.active ? 1 : 0
 
                 Behavior on opacity {

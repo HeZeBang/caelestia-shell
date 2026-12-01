@@ -3,13 +3,13 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
-import qs.components
+import Caelestia.I18n
 import qs.modules.nexus.common
 
 PageBase {
     id: root
 
-    title: qsTr("Launcher")
+    title: Tr.tr("Launcher")
     isSubPage: true
 
     ColumnLayout {
@@ -21,35 +21,53 @@ PageBase {
         // General
         SectionHeader {
             first: true
-            text: qsTr("General")
+            text: Tr.tr("General")
         }
 
         ToggleRow {
-            Layout.fillWidth: true
             first: true
-            text: qsTr("Enabled")
+            text: Tr.trCtx("Enabled", "toggle label")
             checked: Config.launcher.enabled
             onToggled: GlobalConfig.launcher.enabled = checked
         }
 
         ToggleRow {
-            Layout.fillWidth: true
-            last: true
-            text: qsTr("Show on hover")
-            subtext: qsTr("Reveal when the cursor reaches the screen edge")
+            text: Tr.tr("Show on hover")
+            subtext: Tr.tr("Reveal when the cursor reaches the screen edge")
             checked: Config.launcher.showOnHover
             onToggled: GlobalConfig.launcher.showOnHover = checked
         }
 
+        TextFieldRow {
+            id: prefixRow
+
+            last: true
+            label: Tr.tr("Action prefix")
+            subtext: Tr.tr("Prefix used to run actions in the launcher")
+            errorText: Tr.tr("Prefix must not be alphanumeric")
+            value: GlobalConfig.launcher.actionPrefix === ">" ? "" : GlobalConfig.launcher.actionPrefix // TODO: replace with empty only when not loaded once loaded state is exposed
+            placeholderText: ">"
+            maximumLength: 1
+            smallField: true
+            validate: /^[^a-zA-Z0-9\s]$/
+            onEditingFinished: value => {
+                if (!field.valid)
+                    return;
+                /// TODO: replace with GlobalConfig.launcher.resetOption("actionPrefix") on empty commit when reset is fixed
+                GlobalConfig.launcher.actionPrefix = value || ">";
+                if (GlobalConfig.launcher.actionPrefix === ">")
+                    clear();
+            }
+        }
+
         // Display
         SectionHeader {
-            text: qsTr("Display")
+            text: Tr.tr("Display")
         }
 
         StepperRow {
-            Layout.fillWidth: true
             first: true
-            label: qsTr("Max items shown")
+            label: Tr.tr("Max items shown")
             value: Config.launcher.maxShown
             from: 1
             to: 20
@@ -58,8 +76,7 @@ PageBase {
         }
 
         StepperRow {
-            Layout.fillWidth: true
-            label: qsTr("Max wallpapers")
+            label: Tr.tr("Max wallpapers")
             value: Config.launcher.maxWallpapers
             from: 1
             to: 30
@@ -68,10 +85,9 @@ PageBase {
         }
 
         StepperRow {
-            Layout.fillWidth: true
             last: true
-            label: qsTr("Drag threshold")
-            subtext: qsTr("Pixels dragged before the launcher opens")
+            label: Tr.tr("Drag threshold")
+            subtext: Tr.tr("Pixels dragged before the launcher opens")
             value: Config.launcher.dragThreshold
             from: 0
             to: 200
@@ -81,65 +97,58 @@ PageBase {
 
         // Behaviour
         SectionHeader {
-            text: qsTr("Behaviour")
+            text: Tr.tr("Behaviour")
         }
 
         ToggleRow {
-            Layout.fillWidth: true
             first: true
-            text: qsTr("Vim keybinds")
-            subtext: qsTr("Navigate results with Ctrl+hjkl")
+            text: Tr.tr("Vim keybinds")
+            subtext: Tr.tr("Navigate results with Ctrl+hjkl")
             checked: GlobalConfig.launcher.vimKeybinds
             onToggled: GlobalConfig.launcher.vimKeybinds = checked
         }
 
         ToggleRow {
-            Layout.fillWidth: true
             last: true
-            text: qsTr("Enable dangerous actions")
-            subtext: qsTr("Allow actions that shut down or log out")
+            text: Tr.tr("Enable dangerous actions")
+            subtext: Tr.tr("Allow actions that shut down or log out")
             checked: GlobalConfig.launcher.enableDangerousActions
             onToggled: GlobalConfig.launcher.enableDangerousActions = checked
         }
 
         // Fuzzy search
         SectionHeader {
-            text: qsTr("Fuzzy search")
+            text: Tr.tr("Fuzzy search")
         }
 
         ToggleRow {
-            Layout.fillWidth: true
             first: true
-            text: qsTr("Apps")
+            text: Tr.tr("Apps")
             checked: GlobalConfig.launcher.useFuzzy.apps
             onToggled: GlobalConfig.launcher.useFuzzy.apps = checked
         }
 
         ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Actions")
+            text: Tr.tr("Actions")
             checked: GlobalConfig.launcher.useFuzzy.actions
             onToggled: GlobalConfig.launcher.useFuzzy.actions = checked
         }
 
         ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Schemes")
+            text: Tr.tr("Schemes")
             checked: GlobalConfig.launcher.useFuzzy.schemes
             onToggled: GlobalConfig.launcher.useFuzzy.schemes = checked
         }
 
         ToggleRow {
-            Layout.fillWidth: true
-            text: qsTr("Variants")
+            text: Tr.tr("Variants")
             checked: GlobalConfig.launcher.useFuzzy.variants
             onToggled: GlobalConfig.launcher.useFuzzy.variants = checked
         }
 
         ToggleRow {
-            Layout.fillWidth: true
             last: true
-            text: qsTr("Wallpapers")
+            text: Tr.tr("Wallpapers")
             checked: GlobalConfig.launcher.useFuzzy.wallpapers
             onToggled: GlobalConfig.launcher.useFuzzy.wallpapers = checked
         }

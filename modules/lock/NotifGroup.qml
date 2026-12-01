@@ -3,7 +3,6 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
-import Quickshell.Widgets
 import Quickshell.Services.Notifications
 import Caelestia.Config
 import qs.components
@@ -105,7 +104,7 @@ StyledRect {
                 }
             }
 
-            ClippingRectangle {
+            ClipRect {
                 anchors.fill: parent
                 color: root.urgency === "critical" ? Colours.palette.m3error : root.urgency === "low" ? Colours.layer(Colours.palette.m3surfaceContainerHighest, 3) : Colours.palette.m3secondaryContainer
                 radius: Tokens.rounding.full
@@ -220,7 +219,7 @@ StyledRect {
 
             Repeater {
                 model: ScriptModel {
-                    values: root.notifs.slice(0, root.Config.notifs.groupPreviewNum)
+                    values: root.notifs.slice(0, root.Config.notifs.groupPreviewNum) as Array
                 }
 
                 NotifLine {
@@ -285,7 +284,7 @@ StyledRect {
                 sourceComponent: ColumnLayout {
                     Repeater {
                         model: ScriptModel {
-                            values: root.notifs.slice(root.Config.notifs.groupPreviewNum)
+                            values: root.notifs.slice(root.Config.notifs.groupPreviewNum) as Array
                         }
 
                         NotifLine {}

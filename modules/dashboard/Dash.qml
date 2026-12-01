@@ -1,15 +1,14 @@
-import "dash"
 import QtQuick.Layouts
 import Caelestia.Config
 import qs.components
 import qs.components.filedialog
 import qs.services
+import qs.modules.dashboard.dash
 
 GridLayout {
     id: root
 
-    required property DrawerVisibilities visibilities
-    required property DashboardState dashState
+    required property ScreenState screenState
     required property FileDialog facePicker
 
     rowSpacing: Tokens.spacing.medium
@@ -26,7 +25,7 @@ GridLayout {
         User {
             id: user
 
-            visibilities: root.visibilities
+            screenState: root.screenState
             facePicker: root.facePicker
         }
     }
@@ -68,7 +67,7 @@ GridLayout {
         Calendar {
             id: calendar
 
-            dashState: root.dashState
+            screenState: root.screenState
         }
     }
 

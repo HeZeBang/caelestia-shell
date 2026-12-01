@@ -3,13 +3,17 @@ pragma Singleton
 import QtQuick
 import QtQuick.Layouts
 import Caelestia.Config
+import Caelestia.I18n
 import qs.components
 import qs.services
 import qs.modules.nexus.common
 import qs.modules.nexus.pages
+import qs.modules.nexus.pages.apps
 import qs.modules.nexus.pages.audio
 import qs.modules.nexus.pages.bluetooth
+import qs.modules.nexus.pages.network
 import qs.modules.nexus.pages.panels
+import qs.modules.nexus.pages.services
 import qs.modules.nexus.pages.wallandstyle
 import qs.modules.nexus.pages.panels.taskbar
 
@@ -42,6 +46,24 @@ QtObject {
             StackPage {
                 Component {
                     NetworkPage {}
+                }
+                Component {
+                    EthernetDetailPage {}
+                }
+                Component {
+                    AddNetworkPage {}
+                }
+                Component {
+                    NetworkDetailPage {}
+                }
+                Component {
+                    AddVpnPage {}
+                }
+                Component {
+                    AllNetworksPage {}
+                }
+                Component {
+                    SavedNetworksPage {}
                 }
             }
         },
@@ -98,6 +120,9 @@ QtObject {
                 Component {
                     SidebarPanel {}
                 }
+                Component {
+                    UtilitiesPanel {}
+                }
 
                 // Taskbar component sub-pages
                 Component {
@@ -118,10 +143,27 @@ QtObject {
             }
         },
         Component {
+            // Apps
+            StackPage {
+                Component {
+                    AppsPage {}
+                }
+                Component {
+                    AllApps {}
+                }
+                Component {
+                    AppInfo {}
+                }
+            }
+        },
+        Component {
             // Services
             StackPage {
                 Component {
                     ServicesPage {}
+                }
+                Component {
+                    NotificationsPage {}
                 }
             }
         },
@@ -159,19 +201,19 @@ QtObject {
                 Layout.alignment: Qt.AlignHCenter
                 text: "handyman"
                 color: Colours.palette.m3outlineVariant
-                font: Tokens.font.icon.extraLarge
+                fontStyle: Tokens.font.icon.extraLarge
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                text: qsTr("Page under construction")
+                text: Tr.tr("Page under construction")
                 color: Colours.palette.m3outlineVariant
                 font: Tokens.font.title.large
             }
 
             StyledText {
                 Layout.alignment: Qt.AlignHCenter
-                text: qsTr("This page will be available in a future update.")
+                text: Tr.tr("This page will be available in a future update.")
                 color: Colours.palette.m3outlineVariant
                 font: Tokens.font.body.large
             }
