@@ -4,6 +4,8 @@
 
 _pkgname='caelestia-shell'
 pkgname="$_pkgname-git"
+pkgver=0.0.0
+pkgrel=1
 pkgdesc='The desktop shell for the Caelestia dotfiles'
 arch=('x86_64')
 url='https://github.com/HeZeBang/caelestia-shell'
