@@ -53,6 +53,9 @@ CustomMouseArea {
     }
 
     function onWheel(event: WheelEvent): void {
+        if (screenState.launcher || screenState.session)
+            return;
+
         if (fullscreen)
             return;
         if (event.x < bar.implicitWidth) {
@@ -64,7 +67,14 @@ CustomMouseArea {
     acceptedButtons: fullscreen ? Qt.NoButton : Qt.AllButtons
     hoverEnabled: true
 
-    onPressed: event => dragStart = Qt.point(event.x, event.y)
+    onPressed: event => {
+        if (screenState.launcher || screenState.session) {
+            screenState.launcher = false;
+            screenState.session = false;
+            return;
+        }
+        dragStart = Qt.point(event.x, event.y);
+    }
     onContainsMouseChanged: {
         if (!containsMouse) {
             // Only hide if not activated by shortcut
@@ -93,6 +103,9 @@ CustomMouseArea {
     }
 
     onPositionChanged: event => {
+        if (screenState.launcher || screenState.session)
+            return;
+
         if (popouts.isDetached)
             return;
 
